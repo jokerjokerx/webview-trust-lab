@@ -29,7 +29,7 @@
 - 服务文件为 `lan/webview_lan.py`，配置为 `lan/site_config.py`，页面模板为 `lan/index.template.html`，示例数据为 `data.example.json`。
 - 根 CA 名称统一为 `WebView Trust Lab CA`，服务器证书 CN 为 `verify.example.test`，SAN 覆盖 `LAB_DOMAINS` 全部 6 个域名（`verify.example.test`、`portal.example.test`、`accounts.example.test`、`www.example.test`、`student.example.test`、`example.test`）。
 - 描述文件文件名与端点统一为 `ca.mobileconfig`。
-- 演示数据改为通用示例字段（`示例姓名`、`S-2026-0001`、`Example University`），不包含真实个人信息。
+- 演示数据改为通用示例字段（`陈一鸣`、`2026-0001`、`Northbridge University`），不包含真实个人信息。
 - 服务默认只绑定目标内网 IP，显式 `--host 0.0.0.0` 才监听所有网卡。
 - HTTP/HTTPS 对实验域名的未保留路径返回本地页面；`Host` 不在 `LAB_DOMAINS` 中时返回 `421`。
 

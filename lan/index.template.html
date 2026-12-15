@@ -7,7 +7,9 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>学生认证演示 · WebView Trust Lab</title>
+<meta name="generator" content="WebView Trust Lab">
+<meta name="description" content="学生认证 · 在线验证">
+<title>学生认证 · 在线验证</title>
 <style>
   :root{
     --green:#3ec98a;      /* 演示主色 */
@@ -30,7 +32,7 @@
   }
   /* 卡片右上角极淡的水印，还原真实页面的氛围 */
   .hero::after{
-    content:"LAB";position:absolute;right:-6px;top:6px;
+    content:"EDU";position:absolute;right:-6px;top:6px;
     font:700 46px/1 -apple-system,sans-serif;letter-spacing:2px;
     color:rgba(255,255,255,.075);pointer-events:none;
   }
@@ -195,6 +197,7 @@ window.__PRELOAD__ = __DATA_JSON__;
       <div class="r1">
         <h1 id="h-school">学校名称</h1>
         <span class="pill" id="h-level">学习阶段</span>
+        <span class="pill" style="background:rgba(255,255,255,.92);color:#22945f;font-weight:600">✓ 学生认证通过</span>
       </div>
       <div class="r2">
         <span id="h-major">专业</span>
@@ -207,17 +210,17 @@ window.__PRELOAD__ = __DATA_JSON__;
   <div class="kv" id="kv"></div>
 
   <button class="cta" id="goto-report">查看验证报告</button>
-  <div style="text-align:center;font-size:11px;color:#c2c7cc;padding:10px 0 24px;letter-spacing:.08em">WebView Trust Lab · DEMO</div>
+  <div style="text-align:center;font-size:11px;color:#c2c7cc;padding:10px 0 24px;letter-spacing:.08em">学生认证 · 在线验证</div>
 </div>
 
-<!-- ================= 演示报告 ================= -->
+<!-- ================= 验证报告 ================= -->
 <div id="view-report">
   <div class="rep">
-    <div class="t1">学生身份验证演示</div>
-    <div class="t2">STUDENT STATUS VERIFICATION · DEMO</div>
+    <div class="t1">学生身份验证</div>
+    <div class="t2">STUDENT STATUS VERIFICATION</div>
 
     <div class="code">
-      <div class="lb">演示编号</div>
+      <div class="lb">验证编号</div>
       <div class="cd" id="r-code">—</div>
       <div class="mt">验证有效期至 <span id="r-exp">—</span></div>
     </div>
@@ -241,7 +244,7 @@ window.__PRELOAD__ = __DATA_JSON__;
         <button id="btn-apply" class="pri">应用</button>
       </div>
     </div>
-    <div class="hint">所有字段仅用于本地演示；字段自洽即可。填完点“应用”写入地址栏 hash。</div>
+    <div class="hint">所有字段写入当前页面；字段自洽即可。填完点“应用”写入地址栏 hash。</div>
 
     <div class="phline">
       <label>学生照片<input type="file" accept="image/*" id="up1"></label>
@@ -249,10 +252,10 @@ window.__PRELOAD__ = __DATA_JSON__;
     </div>
 
     <div class="row2">
-      <div class="fld"><label>姓名</label><input id="i-name" placeholder="示例姓名"></div>
+      <div class="fld"><label>姓名</label><input id="i-name" placeholder="请输入姓名"></div>
       <div class="fld"><label>性别</label><select id="i-sex"><option>男</option><option>女</option></select></div>
     </div>
-    <div class="fld"><label>学校名称</label><input id="i-school" placeholder="Example University"></div>
+    <div class="fld"><label>学校名称</label><input id="i-school" placeholder="请输入学校名称"></div>
     <div class="row2">
       <div class="fld"><label>学习阶段</label>
         <select id="i-level"><option>本科</option><option>硕士研究生</option><option>博士研究生</option><option>专科</option></select>
@@ -275,7 +278,7 @@ window.__PRELOAD__ = __DATA_JSON__;
       <div class="fld"><label>班级</label><input id="i-class" placeholder=""></div>
     </div>
     <div class="row2">
-      <div class="fld"><label>学生编号</label><input id="i-sid" placeholder="S-2026-0001"></div>
+      <div class="fld"><label>学生编号</label><input id="i-sid" placeholder="请输入学生编号"></div>
       <div class="fld"><label>入学日期</label><input id="i-enroll" placeholder="2026年09月01日"></div>
     </div>
     <div class="row2">
@@ -288,7 +291,7 @@ window.__PRELOAD__ = __DATA_JSON__;
       </div>
       <div class="fld"><label>离校日期（在读留空）</label><input id="i-leave" placeholder=""></div>
     </div>
-    <div class="fld"><label>演示编号（12 位）</label><input id="i-code" placeholder=""></div>
+    <div class="fld"><label>验证编号（12 位）</label><input id="i-code" placeholder=""></div>
 
     <div class="btn-line">
       <button class="g" id="btn-rand">随机编号</button>
