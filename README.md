@@ -1,44 +1,28 @@
 # 学生认证 WebView 信任链实验室
 
-> **海底捞学生优惠、支付宝学生认证、学信网学生认证**……卡住你的那一页，到底在信谁？
+**WebView Trust Lab** 是一个仅在本机和同一局域网内运行的 WebView 信任链实验环境，用于研究学生认证页面在 DNS、TLS 证书与系统信任链上的行为。
 
-**WebView Trust Lab** —— 一个只在本机与同一局域网内运行的 WebView 信任链实验环境。
-
-不 Root、不越狱、不改 App，一台电脑 + 一个 Wi-Fi。
-这个仓库不卖“包过”，也不会给你“内部渠道”。它做的事情更狠：把“学生认证”页面背后的 **DNS → 自签 CA → 证书 → WebView** 整条信任链拆开，让每一步都能自己跑、自己测、自己看。
+服务在本地完成三件事：命中 `LAB_DOMAINS` 的 DNS A 查询返回实验机地址，未命中查询转发上游；HTTP/HTTPS 提供本地演示页面、CA 证书与 Apple 配置描述文件；设备安装并信任本地 CA 后，可通过 WebView 访问由本地证书签发的页面。仓库包含服务实现、证书与描述文件生成工具、页面构建器，以及覆盖服务、证书链、页面构建和仓库卫生的自动化测试。
 
 `License: MIT` · `Python 3.10+` · `Windows / Linux / macOS` · `Status: experimental`
 
 **TL;DR (English)** — A local-only LAN lab for studying how a WebView-based student-verification flow depends on DNS and TLS trust. A Python standard-library server answers lab domains on UDP/53, serves a local HTTPS page signed by its own CA, and hands out an Apple configuration profile. Automated tests cover the server, certificate chain, page builder and repository hygiene; device and third-party App end-to-end behavior must be verified in your own authorized test environment.
 
-## 为什么你会刷到这条
+## 功能概览
 
-- 如果你是搜着「**海底捞学生优惠**」「**支付宝学生认证**」「**学信网学生认证**」点进来的：这些入口最后都会落到同一个东西上——一张被 WebView 打开的学生认证页面。
-- 如果你真正想弄明白的是：页面明明在 App 里，为什么 DNS 可以被本地接管？为什么装一个描述文件，HTTPS 的锁就开了？为什么同一个页面，换个 DNS、换张证书，在 WebView 里就是“另一张脸”？
-- 这个仓库不承诺任何平台的认证结果，但它会把“包过”的人到底在操作哪一层，摊开给你看：本地 DNS、自签 CA、系统信任、证书校验，一层不多、一层不少。
+**初始化**：`lan\start.bat` 每次启动（提权后）都会先运行 `python tools\setup.py` 生成 CA、服务器证书、Apple 描述文件与演示页（证书临近到期自动续签），再启动 DNS 分流和 HTTP/HTTPS 服务；测试设备接入同一 Wi-Fi，安装并信任根证书，把 DNS 指向实验机。Linux/macOS 先运行 `python tools/setup.py`，再运行 `python lan/webview_lan.py`。
 
-## 支付宝学生认证 / 海底捞学生优惠，你会卡在哪一步
-
-- **支付宝学生认证一直转圈、页面空白？** 先看手机 Wi-Fi 的 DNS 是否真的指向实验机，再看描述文件是否“完全信任”；WebView 不信任本地 CA 时，本地页面根本不会加载。
-- **海底捞学生优惠领不了？** 学生优惠入口通常要先过学生认证；如果认证页都打不开，反复重装 App 往往没用，应该先排查设备网络与证书链。
-- **学信网学生认证流程走不通？** 很多时候问题不是账号，而是页面没加载或证书报错；这个仓库不改平台数据，但会把“为什么本地页面会失败”完整跑一遍。
-- **Safari 能打开，App 里还是原页面？** WebView 可能缓存了旧页面、走 HTTPDNS/DoH，或对证书链有额外校验；文档里给出了逐项排查顺序。
-
-## 为什么值得跑一遍
-
-**Windows 一条命令，搭出整条链路**：`lan\start.bat` 每次启动（提权后）都会先运行 `python tools\setup.py` 生成 CA、服务器证书、Apple 描述文件与演示页（证书临近到期自动续签），再启动 DNS 分流和 HTTP/HTTPS 服务；测试设备接入同一 Wi-Fi，安装并信任根证书，把 DNS 指向实验机。Linux/macOS 先运行 `python tools/setup.py`，再运行 `python lan/webview_lan.py`。
-
-**看懂信任是怎么建立的，而不是页面长什么样**：
+**覆盖三层信任链**：
 
 - **L1 本地 DNS**：命中 `LAB_DOMAINS` 的 A 查询返回实验机内网 IP；AAAA 等其他类型返回空答案；未命中域名在工作线程中转发上游 DNS（并发上限 32，并校验上游回复的事务 ID、QR 与问题区）。
 - **L2 本地 HTTPS + 自签 CA**：`WebView Trust Lab CA` 签发覆盖 `verify.example.test` 等实验域名的叶证书；SAN、EKU、有效期与签发关系都可以在仓库工具和测试里复核。
 - **L3 WebView 信任边界**：系统信任根证书后，WebView 才把页面当作可信 HTTPS；DoH、iCloud 专用代理、VPN 或 HTTP 代理都可能让设备绕开这条本地链路。
 
-**一切都在保留命名空间里**：`verify.example.test`、`portal.example.test`、`accounts.example.test`、`www.example.test`、`student.example.test`、`example.test`。演示数据使用 `陈一鸣`、`2026-0001`、`Northbridge University` 这类明确虚构的值，不连接任何真实站点。
+**示例域名与数据**：`verify.example.test`、`portal.example.test`、`accounts.example.test`、`www.example.test`、`student.example.test`、`example.test`。演示数据使用 `示例姓名`、`S-2026-0001`、`Example University` 这类明确虚构的值，不连接任何真实站点。
 
-**可验证**：DNS、证书链、页面构建与数据安全转义、编辑 token 行为、仓库卫生与命名扫描都有自动化测试，一条命令跑完。
+**测试**：DNS、证书链、页面构建与数据安全转义、编辑 token 行为、仓库卫生与命名扫描都有自动化测试，一条命令跑完。
 
-**运行时很轻**：服务只用 Python 标准库；`cryptography` 仅用于证书与描述文件工具及测试中的证书断言；测试设备无需额外安装 App，测试时关闭 VPN 与代理类设置。
+**运行依赖**：服务只用 Python 标准库；`cryptography` 仅用于证书与描述文件工具及测试中的证书断言；测试设备无需额外安装 App，测试时关闭 VPN 与代理类设置。
 
 ## 三层信任模型
 
@@ -129,7 +113,7 @@ flowchart LR
 
 5. 验证：
 
-   - 设备 Safari 打开 `https://verify.example.test/`，应看到示例数据里的 Northbridge University 学生认证页；
+   - 设备 Safari 打开 `https://verify.example.test/`，应看到示例数据里的 Example University 学生认证演示页；
    - 打开 `https://verify.example.test/healthz`，应返回 `ok`。
 
    页面只认实验域名：直接按 IP 打开 `/` 或使用伪造的 `Host` 会返回 `421`；`/ca.crt`、`/ca.mobileconfig`、`/healthz` 与 `/favicon.ico` 不受此限制，手机按 IP 下载描述文件仍可用。
@@ -210,7 +194,7 @@ python tests/run_all.py
 
 ## 用途与边界
 
-本项目用于本地 WebView 信任链、DNS/TLS 证书校验以及学生认证页面加载机制的研究与教学演示。所有域名、页面与数据均为本地虚构示例；测试完成后请恢复设备 DNS 与信任设置并卸载描述文件。本项目不保证任何第三方 App 的识别或认证结果，也不提供任何平台的数据或接口。
+本项目用于 WebView 信任链、DNS/TLS 证书校验以及学生认证页面加载机制的研究与教学演示。所有域名、页面与数据均为本地虚构示例；测试完成后请恢复设备 DNS 与信任设置并卸载描述文件。本项目不保证任何第三方 App 的识别或认证结果，也不提供任何平台的数据或接口。
 
 ## License
 

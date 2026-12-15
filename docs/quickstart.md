@@ -39,7 +39,7 @@ python tools/build_page.py
 
 ### `data.json` 字段
 
-字段列表与默认值以 `data.example.json` 和 `tools/build_page.py` 中的 `DEFAULTS` 为准。示例数据是明确的虚构值（如 `陈一鸣`、`2026-0001`、`Northbridge University`），请不要填入真实个人信息。
+字段列表与默认值以 `data.example.json` 和 `tools/build_page.py` 中的 `DEFAULTS` 为准。示例数据是明确的虚构值（如 `示例姓名`、`S-2026-0001`、`Example University`），请不要填入真实个人信息。
 
 | 类别 | 字段 | 说明 |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ python lan/webview_lan.py --ip 192.168.1.50
 4. 设置 → 通用 → 关于本机 → 证书信任设置 → 为 `WebView Trust Lab CA` 打开完全信任。
 5. 设置 → 无线局域网 → 当前网络 → 配置 DNS → 手动：删除其他 DNS，只添加 `192.168.1.50` 并存储。
 6. 关闭 VPN、HTTP 代理与 iCloud 专用代理。
-7. Safari 打开 `https://verify.example.test/`，应显示示例数据里的 Northbridge University 学生认证页。
+7. Safari 打开 `https://verify.example.test/`，应显示示例数据里的 Example University 学生认证演示页。
 8. 打开 `https://verify.example.test/healthz`，应返回 `ok`。
 
 > 描述文件下载地址必须是未加密的 HTTP（`http://192.168.1.50/ca.mobileconfig`）。设备在信任 CA 之前无法通过 HTTPS 验证本地证书，所以证书与描述文件通过 HTTP 分发。
