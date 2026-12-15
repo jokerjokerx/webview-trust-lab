@@ -1,0 +1,3 @@
+# 唯一第三方依赖：生成/解析本地自签证书与 Apple 描述文件
+# 运行服务本身（lan/webview_lan.py）只使用 Python 标准库
+cryptography>=42.0.0
