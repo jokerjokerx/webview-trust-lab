@@ -8,6 +8,22 @@
 
 **TL;DR (English)** — A local-only LAN lab for studying how a WebView-based student-verification flow depends on DNS and TLS trust. A Python standard-library server answers lab domains on UDP/53, serves a local HTTPS page signed by its own CA, and hands out an Apple configuration profile. Automated tests cover the server, certificate chain, page builder and repository hygiene; device and third-party App end-to-end behavior must be verified in your own authorized test environment.
 
+## 适用场景
+
+本实验环境面向学生认证页面在 WebView 中的加载与信任链问题，例如：
+
+- 支付宝学生认证页面在 WebView 中无法打开、空白或反复跳转；
+- 海底捞学生优惠流程中的学生认证入口无法加载；
+- 学信网学生认证流程中，设备不信任本地证书或 DNS 未按预期解析。
+
+这些场景用于分离验证本地 DNS、证书链与 WebView 信任行为，不连接真实平台，也不包含真实账号或学籍数据。上述名称仅用于说明问题类型，不代表与任何平台存在合作或授权关系；平台侧审核结果不在本仓库范围内。
+
+## 常见问题
+
+**能处理支付宝学生认证页面打不开的问题吗？** 如果问题出在本地 DNS、证书信任或 WebView 证书链，本实验环境可用于复现和定位；它不会修改平台数据，也不保证平台侧审核结果。
+
+**海底捞学生优惠的学生认证入口打不开怎么办？** 先按 [docs/quickstart.md](docs/quickstart.md) 确认 Wi-Fi DNS 和 CA 信任；若仍失败，按 [docs/troubleshooting.md](docs/troubleshooting.md) 检查缓存、HTTPDNS/DoH 与证书固定。
+
 ## 功能概览
 
 **初始化**：`lan\start.bat` 每次启动（提权后）都会先运行 `python tools\setup.py` 生成 CA、服务器证书、Apple 描述文件与演示页（证书临近到期自动续签），再启动 DNS 分流和 HTTP/HTTPS 服务；测试设备接入同一 Wi-Fi，安装并信任根证书，把 DNS 指向实验机。Linux/macOS 先运行 `python tools/setup.py`，再运行 `python lan/webview_lan.py`。
