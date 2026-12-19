@@ -1,10 +1,10 @@
 # 更新日志
 
-本文件记录公开仓库「学生认证 WebView 信任链实验室」的显著变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+本文件记录「WebView Trust Lab：本地信任链教学与 QA」的显著变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
 ## [Unreleased]
 
-- 暂无。
+- 更新仓库首页与阅读入口：用虚构示例开展课堂教学，仅在自有或已获授权的环境中做本地 QA；项目不用于诊断第三方服务。保留无需改设备的课堂入口。（[#3](https://github.com/jokerjokerx/webview-trust-lab/pull/3)、[#4](https://github.com/jokerjokerx/webview-trust-lab/pull/4)）
 
 ## [0.1.0] - 2026-12-15
 
