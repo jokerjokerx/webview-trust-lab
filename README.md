@@ -8,6 +8,15 @@
 
 **TL;DR (English)** — A local-only LAN lab for studying how a WebView-based student-verification flow depends on DNS and TLS trust. A Python standard-library server answers lab domains on UDP/53, serves a local HTTPS page signed by its own CA, and hands out an Apple configuration profile. Automated tests cover the server, certificate chain, page builder and repository hygiene; device and third-party App end-to-end behavior must be verified in your own authorized test environment.
 
+## 这些结果能说明什么？
+
+| 看到的结果 | 能得出的结论 |
+| --- | --- |
+| 仓库的自动化测试通过 | 测试覆盖的本地组件符合预期；这不是手机或第三方 App 的兼容性测试。 |
+| 在已获授权的测试设备上看到演示页 | 该设备在当时的配置下显示了本地静态示例；页面不查询真实学籍，也不能证明身份或认证成功。 |
+
+提交测试记录时，把自动化结果与设备上的人工观察分开写；没测的设备和版本标为「未验证」。只使用虚构数据，不上传个人证件、真实认证截图或密钥。见[贡献指南](CONTRIBUTING.md)和[安全问题报告说明](SECURITY.md)。
+
 ## 适用场景
 
 本实验环境面向学生认证页面在 WebView 中的加载与信任链问题，例如：
