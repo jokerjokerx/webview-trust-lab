@@ -1,12 +1,12 @@
-# 学生认证 WebView 信任链实验室
+# WebView Trust Lab：本地信任链教学与 QA
 
-**WebView Trust Lab** 是一个仅在本机和同一局域网内运行的 WebView 信任链实验环境，用于研究学生认证页面在 DNS、TLS 证书与系统信任链上的行为。
+**WebView Trust Lab** 用虚构的「学生认证」静态页面演示 WebView 如何处理 DNS 与 TLS 信任。它面向课堂教学和应用 QA，仅用于自有或已获授权的设备与局域网；不连接真实学籍系统，也不提供身份认证。
 
-服务在本地完成三件事：命中 `LAB_DOMAINS` 的 DNS A 查询返回实验机地址，未命中查询转发上游；HTTP/HTTPS 提供本地演示页面、CA 证书与 Apple 配置描述文件；设备安装并信任本地 CA 后，可通过 WebView 访问由本地证书签发的页面。仓库包含服务实现、证书与描述文件生成工具、页面构建器，以及覆盖服务、证书链、页面构建和仓库卫生的自动化测试。
+`License: MIT` · `Python 3.10+` · `Status: experimental`
 
-`License: MIT` · `Python 3.10+` · `Windows / Linux / macOS` · `Status: experimental`
+**English:** A local WebView trust lab for teaching and QA. The student-status page uses fictional data; it is not an identity-verification service.
 
-**TL;DR (English)** — A local-only LAN lab for studying how a WebView-based student-verification flow depends on DNS and TLS trust. A Python standard-library server answers lab domains on UDP/53, serves a local HTTPS page signed by its own CA, and hands out an Apple configuration profile. Automated tests cover the server, certificate chain, page builder and repository hygiene; device and third-party App end-to-end behavior must be verified in your own authorized test environment.
+**平台覆盖：** [仓库的 CI 配置](.github/workflows/ci.yml)在 Ubuntu 上运行 Python 3.10、3.11、3.12、3.13 的测试。仓库附带 Windows 启动脚本，但这套 CI 不验证 Windows、macOS 或手机上的端到端表现。
 
 ## 这些结果能说明什么？
 
