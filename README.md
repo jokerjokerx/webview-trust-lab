@@ -10,6 +10,8 @@
 
 **课堂阅读：不用拿手机，也不用改设备设置。** 先打开[离线课堂示例](docs/classroom-reading.md)，练习区分「显示出来」和「通过核验」。也可查看[虚构示例数据](data.example.json)、[测试范围](#测试)和[已知限制](#已知限制)。如果要提交课堂观察，先看[贡献指南](CONTRIBUTING.md)和[安全说明](SECURITY.md)。
 
+**上课用的下载包：** [下载课堂包 0.1.1（ZIP）](https://github.com/jokerjokerx/webview-trust-lab/archive/5e38b2ee0f21518e52bdc9772a9bead082452a4d.zip)。解压后，学生双击 `student.html` 独立作答，教师打开 `teacher.html` 查看 8 分钟讲评和三项评分。两页都能离线阅读和打印；压缩包不含服务程序或安装器。
+
 例如，一份虚构的课堂记录可以写：「本地组件的自动化测试通过；手机端未验证。」前一句是测试结论，后一句是未做的检查。
 
 ## 这些结果能说明什么？

@@ -6,6 +6,10 @@
 
 - 更新仓库首页与阅读入口：用虚构示例开展课堂教学，仅在自有或已获授权的环境中做本地 QA；项目不用于诊断第三方服务。保留无需改设备的课堂入口。（[#3](https://github.com/jokerjokerx/webview-trust-lab/pull/3)、[#4](https://github.com/jokerjokerx/webview-trust-lab/pull/4)）
 
+### 静态课堂资料包 0.1.1 · 2026-12-21
+
+- [六文件离线资料包](https://github.com/jokerjokerx/webview-trust-lab/archive/5e38b2ee0f21518e52bdc9772a9bead082452a4d.zip)：新增可直接双击的学生题面和教师评分页，保留原版 Markdown 与 MIT 许可证。此编号仅针对课堂资料，不代表服务程序版本发生变化。
+
 ## [0.1.0] - 2026-12-15
 
 首个公开实验版本。
